@@ -20,11 +20,9 @@ TEST_FILE = 'test_posix_tz.py'
 
 
 def timestamp_to_tuple(ts_str):
-    import time
-    t = time.strptime(ts_str, '%Y-%m-%d %H:%M:%S')
-    return (t.tm_year, t.tm_mon, t.tm_mday, t.tm_hour, t.tm_min, t.tm_sec,
-            t.tm_wday, t.tm_yday, 0)
-
+    ts_str = ts_str.replace('-', ' ')
+    ts_str = ts_str.replace(':', ' ')
+    return tuple(map(int, ts_str.split()))  # NOTE no time validation, which can and will cause odd behaviors for bad date/times
 
 def tuple_to_varname(t):
     return 'UTC_TUPLE_%04d_%02d_%02d__%02d_%02d_%02d' % (t[0], t[1], t[2], t[3], t[4], t[5])
