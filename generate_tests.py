@@ -10,7 +10,7 @@ TIMEZONES = {
     'IST-5:30': 'IndiaStandardTime',
     'CET-1CEST,M3.5.0,M10.5.0/3:00:00': 'GermanyBerlin',
     'UTC': 'UtcTimeZone',
-    'GMT0BST,M3.5.0/1:00:00,M10.5.0/1:00:00': 'UkLondon',
+    'GMT0BST,M3.5.0/1:00:00,M10.5.0/2:00:00': 'UkLondon',
     'EST5EDT,M3.2.0,M11.1.0': 'UsaNewYork_TzList',
     'CST6CDT,M3.2.0,M11.1.0': 'UsaTexas',
     'PST8PDT,M3.2.0/2:00:00,M11.1.0/2:00:00': 'UsaLosAngeles_TzList',

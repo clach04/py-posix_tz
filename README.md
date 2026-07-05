@@ -68,8 +68,8 @@ tz_list = [
     'CET-1CEST,M3.5.0,M10.5.0/3',  # Germany, Berlin - standard expected rule
     'CET-1CEST,M3.5.0,M10.5.0/3:00:00',  # Germany, Berlin - full mins spec
     'UTC',  # Coordinated Universal Time (UTC) / GMT0
-    'GMT0BST,M3.5.0/1,M10.5.0', # UK, London - standard expected rule
-    'GMT0BST,M3.5.0/1:00:00,M10.5.0/1:00:00', # UK, London  - full mins spec
+    'GMT0BST,M3.5.0/1,M10.5.0/2', # UK, London - standard expected rule, no mins/secs specified
+    'GMT0BST,M3.5.0/1:00:00,M10.5.0/2:00:00', # UK, London  - full mins spec
     'EST5EDT,M3.2.0,M11.1.0',  # USA/New York - 'EST5EDT,M3.2.0/2:00:00,M11.1.0/2:00:00'
     'CST6CDT,M3.2.0,M11.1.0',  # USA/Texas
     'PST8PDT,M3.2.0/2:00:00,M11.1.0/2:00:00',  # USA/Los Angeles
