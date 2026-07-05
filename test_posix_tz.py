@@ -213,6 +213,15 @@ class UsaLosAngeles_2am_end_only(UsaLosAngeles):
 GMT_TUPLE_2026_06_28__19_44_14 = (2026, 6, 28, 19, 44, 14, 6, 179, 0)
 GMT_TUPLE_2025_01_01__00_00_00 = (2025, 1, 1, 0, 0, 0, 2, 1, 0)
 
+UTC_TUPLE_2026_07_05__06_09_00 = (2026,  7, 5, 6, 9, 0)
+UTC_TUPLE_2026_11_01__06_09_00 = (2026, 11, 1, 6, 9, 0)
+
+UTC_TUPLE_2026_11_01__07_00_00 = (2026, 11, 1, 7, 0, 0)
+UTC_TUPLE_2026_11_01__08_00_00 = (2026, 11, 1, 8, 0, 0)
+UTC_TUPLE_2026_11_01__08_59_59 = (2026, 11, 1, 8, 59, 59)
+UTC_TUPLE_2026_11_01__09_00_00 = (2026, 11, 1, 9, 0, 0)
+UTC_TUPLE_2026_11_01__10_00_00 = (2026, 11, 1, 10, 0, 0)
+
 class ChinaStandardTime(MyBaseTestCase):
     def __init__(self):
         self.parsed = parse_tz('CST-8')
@@ -446,6 +455,48 @@ class UsaLosAngeles_TzList(MyBaseTestCase):
         tt = localtime(ts, self.parsed)
         assert_equal(0, tt[8])
         assert_equal('2024-12-31 16:00:00 PST', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_07_05__06_09_00(self):
+        ts = mktime(UTC_TUPLE_2026_07_05__06_09_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(1, tt[8])
+        assert_equal('2026-07-04 23:09:00 PDT', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__06_09_00(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__06_09_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(1, tt[8])
+        assert_equal('2026-10-31 23:09:00 PDT', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__07_00_00(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__07_00_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(1, tt[8])
+        assert_equal('2026-11-01 00:00:00 PDT', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__08_00_00(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__08_00_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(1, tt[8])
+        assert_equal('2026-11-01 01:00:00 PDT', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__08_59_59(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__08_59_59)
+        tt = localtime(ts, self.parsed)
+        assert_equal(1, tt[8])
+        assert_equal('2026-11-01 01:59:59 PDT', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__09_00_00(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__09_00_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(0, tt[8])
+        assert_equal('2026-11-01 01:00:00 PST', iso_like_str(tt, self.parsed))
+
+    def test_localtime_2026_11_01__10_00_00(self):
+        ts = mktime(UTC_TUPLE_2026_11_01__10_00_00)
+        tt = localtime(ts, self.parsed)
+        assert_equal(0, tt[8])
+        assert_equal('2026-11-01 02:00:00 PST', iso_like_str(tt, self.parsed))
 
 """
 for x in dir():

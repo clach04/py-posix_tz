@@ -171,10 +171,11 @@ def localtime(n=None, tzd=None):
         year = time_tuple[0]  # FIXME, assume DST never starts/ends on first/last day of a year - probably a safe thing todo
         #start_date, end_date = _localtime_cache.get((tzd.start, year), determine_change(tzd.start, year)), _localtime_cache.get((tzd.end, year), determine_change(tzd.end, year)
         try:
+            raise KeyError  # disable / skip cache for now - this isn't working properly near DST changes, due to expectation that this is called with wall time incrementing
             start_date, end_date = _localtime_cache[(tzd.start, year)], _localtime_cache[(tzd.end, year)]
         except KeyError:
             start_date, end_date = determine_change(tzd.start, year, tzd.offset), determine_change(tzd.end, year, tzd.dst_offset)
-            _localtime_cache[(tzd.start, year)], _localtime_cache[(tzd.end, year)] = start_date, end_date
+            #_localtime_cache[(tzd.start, year)], _localtime_cache[(tzd.end, year)] = start_date, end_date  # FIXME Disabled as broken for arbitary lookup
         if start_date < n < end_date:
             n += tzd.dst_offset
             tm_isdst = 1
