@@ -217,7 +217,7 @@ UTC_TUPLE_2026_11_01__08_30_00 = (2026, 11, 1, 8, 30, 0, 6, 305, 0)
 
 UTC_TUPLE_2026_07_05__06_09_00 = (2026,  7, 5, 6, 9, 0)
 UTC_TUPLE_2026_11_01__06_09_00 = (2026, 11, 1, 6, 9, 0)
-
+# Interesting Los Angeles DST over transition period - TODO the reverse, DST starting nneeds testing like this range of timestamps too
 UTC_TUPLE_2026_11_01__07_00_00 = (2026, 11, 1, 7, 0, 0)
 UTC_TUPLE_2026_11_01__08_00_00 = (2026, 11, 1, 8, 0, 0)
 UTC_TUPLE_2026_11_01__08_59_59 = (2026, 11, 1, 8, 59, 59)
