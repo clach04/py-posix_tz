@@ -367,7 +367,17 @@ class UtcTimeZone(MyBaseTestCase):
 
 class UkLondon(MyBaseTestCase):
     def __init__(self):
-        self.parsed = parse_tz('GMT0BST,M3.5.0/1:00:00,M10.5.0/1:00:00')
+        # from https://www.gov.uk/when-do-the-clocks-change
+        """
+            In the UK the clocks go forward 1 hour at 1am on the last Sunday in March,
+            and back 1 hour at 2am on the last Sunday in October.
+
+            The period when the clocks are 1 hour ahead is called British Summer Time (BST).
+            There's more daylight in the evenings and less in the mornings (sometimes called Daylight Saving Time).
+
+            When the clocks go back, the UK is on Greenwich Mean Time (GMT).
+        """
+        self.parsed = parse_tz('GMT0BST,M3.5.0/1:00:00,M10.5.0/2:00:00')
 
     def test_name(self):
         assert_equal('GMT', self.parsed.name)
@@ -401,7 +411,7 @@ class UkLondon(MyBaseTestCase):
 
 class UkLondon_NoMins(MyBaseTestCase):
     def __init__(self):
-        self.parsed = parse_tz('GMT0BST,M3.5.0/1,M10.5.0')
+        self.parsed = parse_tz('GMT0BST,M3.5.0/1,M10.5.0/2')  # see UkLondon
 
 
 class UsaNewYork_TzList(MyBaseTestCase):
