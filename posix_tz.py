@@ -176,7 +176,7 @@ def localtime(n=None, tzd=None):
         except KeyError:
             start_date, end_date = determine_change(tzd.start, year, tzd.offset), determine_change(tzd.end, year, tzd.dst_offset)
             #_localtime_cache[(tzd.start, year)], _localtime_cache[(tzd.end, year)] = start_date, end_date  # FIXME Disabled as broken for arbitary lookup
-        if start_date < n < end_date:
+        if start_date <= n < end_date:
             n += tzd.dst_offset
             tm_isdst = 1
         else:
