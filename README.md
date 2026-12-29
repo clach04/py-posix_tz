@@ -99,6 +99,37 @@ for t in t_list:
     print('')
 ```
 
+## Running the tests
+
+Run `test_posix_tz.py` directly. It includes its own test runner, so you don't
+need to install `unittest` on the board.
+
+On a computer with CPython, from the project directory:
+
+```sh
+python3 test_posix_tz.py
+```
+
+To test on a MicroPython board over serial, put just `posix_tz.py` and
+`test_posix_tz.py` in a local directory and run this from that directory
+with [mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html)
+installed on the computer:
+
+```sh
+mpremote connect /dev/ttyACM0 mount . run test_posix_tz.py
+```
+
+Replace `/dev/ttyACM0` with the board's serial port (e.g. `COM3` on Windows).
+The mount lets the test script import your local `posix_tz.py` without
+installing it on the board.
+
+The runner can continue after a failed assertion. Check the last line for
+the **number of failures**, not the number of tests:
+
+```text
+Assertion failure_count (NOT test count) 0
+```
+
 ## MicroPython WASM Usage
 
 Combine module and tests into one file suitable for running in MicroPython WASM,
